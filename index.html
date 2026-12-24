@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b9c9d8">
+<title>I6simu — Experience iOS 6</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:#333;font-family:Arial,Helvetica,sans-serif;
+ background:repeating-linear-gradient(0deg,#ffffff08 0,#00000008 1px,transparent 2px,transparent 4px),linear-gradient(135deg,#dce5ed,#aabaca 55%,#dce4ec);
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.top{
+ position:sticky;top:0;z-index:10;
+ background:linear-gradient(#f7f9fa,#c7d0d9 48%,#a8b4c0);
+ border-bottom:1px solid #71808e;box-shadow:0 2px 7px #0004;
+ padding:13px 5%;display:flex;align-items:center;justify-content:space-between;
+}
+.brand{font-size:23px;font-weight:bold;color:#34485d;text-shadow:0 1px white}
+.brand span{color:#1688ce}
+.menu{display:flex;gap:22px;font-size:13px;font-weight:bold;color:#34485d}
+.menu a:hover{color:#087bc5}
+.hero{
+ padding:65px 6%;max-width:1150px;margin:auto;
+ display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+}
+h1{font-size:clamp(43px,6vw,73px);line-height:1;margin:18px 0;color:#253c55;letter-spacing:-3px;text-shadow:0 2px white}
+h1 span{color:#168acb}
+.tag{
+ display:inline-block;padding:7px 12px;border-radius:5px;
+ background:linear-gradient(#fff,#d5e0e9);border:1px solid #9aa9b6;
+ box-shadow:0 1px 3px #0003;color:#45617b;font-weight:bold;font-size:11px;
+}
+.desc{font-size:17px;line-height:1.7;color:#526477;max-width:490px}
+.button{
+ display:inline-block;padding:13px 22px;border-radius:7px;color:white;
+ font-weight:bold;text-shadow:0 -1px #0006;
+ background:linear-gradient(#61c9ff 0%,#168bd4 48%,#0870b9 50%,#258fd3);
+ border:1px solid #0871b5;
+ box-shadow:inset 0 1px 1px #ffffffb8,0 2px 4px #0004;transition:.15s;
+}
+.button:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.button.gray{
+ background:linear-gradient(#fff,#d5dce2 50%,#b5c1cb);
+ color:#34495e;text-shadow:0 1px white;border-color:#8999a8;
+}
+.button:active{transform:translateY(1px)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.phone-area{display:flex;justify-content:center;perspective:900px}
+.phone{
+ width:260px;height:500px;padding:12px;border-radius:39px;
+ background:linear-gradient(110deg,#e7e7e7,#555 18%,#252525 30%,#aaa 50%,#252525 72%,#ddd);
+ box-shadow:0 25px 40px #0005,inset 0 1px 3px white;
+ border:2px solid #777;animation:float 5s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-12px) rotateY(-5deg)}}
+.screen{
+ height:100%;border-radius:28px;overflow:hidden;position:relative;color:white;
+ background:radial-gradient(ellipse at 30% 20%,#b6e8ff,transparent 35%),linear-gradient(145deg,#66b7e9,#2478bd 60%,#123b82);
+ box-shadow:inset 0 0 0 1px #fff8;
+}
+.status{height:25px;padding:5px 13px;font-size:10px;display:flex;justify-content:space-between;text-shadow:0 1px #0008}
+.lock{text-align:center;padding-top:68px;position:absolute;inset:25px 0 0;transition:.5s}
+.time{font-size:48px;font-weight:200;text-shadow:0 2px 5px #0005}
+.date{font-size:12px;text-shadow:0 1px #0007}
+.unlock{
+ position:absolute;bottom:30px;left:15px;right:15px;padding:12px;border-radius:6px;
+ background:linear-gradient(#ffffff70,#ffffff20);border:1px solid #ffffff99;
+ box-shadow:inset 0 1px #fff8,0 2px 5px #0003;font-size:11px;cursor:pointer;
+}
+.home{position:absolute;inset:25px 0 0;padding:16px 10px;opacity:0;transform:scale(1.1);transition:.5s}
+.phone.unlocked .lock{opacity:0;pointer-events:none;transform:scale(.8)}
+.phone.unlocked .home{opacity:1;transform:scale(1)}
+.appgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px 7px}
+.app{text-align:center;font-size:9px;text-shadow:0 1px 3px #0009}
+.appicon{
+ width:43px;height:43px;margin:0 auto 5px;border-radius:10px;
+ display:grid;place-items:center;font-size:22px;
+ background:linear-gradient(145deg,#fff 0%,#e6e6e6 45%,#b8c2ca);
+ border:1px solid #ffffffc9;box-shadow:inset 0 1px 2px white,0 2px 4px #0006;
+ text-shadow:0 1px white;color:#333;
+}
+.dock{
+ position:absolute;bottom:8px;left:8px;right:8px;border-radius:13px;padding:9px 3px;
+ background:linear-gradient(#ffffff70,#ffffff30);border:1px solid #ffffff8a;
+ box-shadow:inset 0 1px #fff9,0 2px 5px #0004;
+ display:grid;grid-template-columns:repeat(4,1fr);
+}
+.dock .appicon{width:39px;height:39px}
+.section{padding:65px 6%}
+.inner{max-width:1050px;margin:auto}
+.title{text-align:center;font-size:35px;color:#30465d;text-shadow:0 1px white;margin:0 0 12px}
+.subtitle{text-align:center;color:#63788c;margin:0 auto 35px;max-width:600px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+ border:1px solid #aebdca;border-radius:9px;padding:22px;
+ background:linear-gradient(#fff,#e7edf2 45%,#d0dbe4);
+ box-shadow:inset 0 1px white,0 3px 8px #0002;transition:.2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 7px 14px #0003}
+.cardicon{font-size:30px;margin-bottom:12px;text-shadow:0 2px white}
+.card h3{margin:0 0 9px;color:#344c64}
+.card p{font-size:14px;line-height:1.6;color:#627487;margin:0}
+.apps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.appbox{
+ text-align:center;padding:17px 7px;border:1px solid #aebdca;border-radius:8px;
+ background:linear-gradient(#fff,#e2e9ef 50%,#cbd6df);
+ box-shadow:inset 0 1px white,0 2px 4px #0002;
+}
+.appbox .appicon{width:49px;height:49px;font-size:25px}
+.appbox b{font-size:12px;color:#40566c}
+.downloadbox{
+ max-width:750px;margin:auto;text-align:center;padding:35px 25px;
+ border:1px solid #9eafbd;border-radius:12px;
+ background:linear-gradient(#fdfefe,#e3ebf2 50%,#c6d3de);
+ box-shadow:inset 0 1px white,0 5px 15px #0002;
+}
+.downloadbox h2{font-size:31px;color:#344b62;margin:0 0 12px;text-shadow:0 1px white}
+.downloadbox p{color:#64788b;line-height:1.6}
+.swipe{
+ height:66px;max-width:460px;margin:25px auto 12px;border-radius:9px;
+ position:relative;overflow:hidden;
+ background:linear-gradient(#9baab8,#dce5ec 45%,#aebdca);
+ border:1px solid #8395a5;box-shadow:inset 0 2px 5px #0003,0 1px white;
+ touch-action:pan-y;user-select:none;
+}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(#79d1ff,#168bd4 48%,#0871b9)}
+.label{
+ position:absolute;inset:0;display:grid;place-items:center;color:#344c64;
+ font-weight:bold;font-size:12px;letter-spacing:1px;pointer-events:none;text-shadow:0 1px white;
+}
+.knob{
+ position:absolute;top:4px;left:4px;width:56px;height:56px;border-radius:7px;
+ display:grid;place-items:center;color:white;font-size:24px;
+ background:linear-gradient(#70caff,#168bd4 48%,#0871b9);
+ border:1px solid #0871b5;box-shadow:inset 0 1px #fff9,0 2px 5px #0005;
+ cursor:grab;z-index:2;
+}
+.knob:active{cursor:grabbing}
+.faq{max-width:800px;margin:auto}
+details{
+ margin:10px 0;padding:17px 19px;border-radius:8px;border:1px solid #aebdca;
+ background:linear-gradient(#fff,#e3eaf0);box-shadow:inset 0 1px white,0 2px 4px #0002;
+}
+summary{font-weight:bold;color:#3b536b;cursor:pointer}
+details p{font-size:14px;color:#66798c;line-height:1.7}
+.why{
+ max-width:800px;margin:0 auto;padding:30px;border-radius:10px;
+ background:linear-gradient(#fff,#e2eaf1 50%,#c9d6e0);
+ border:1px solid #9eafbd;box-shadow:inset 0 1px white,0 5px 15px #0002;
+}
+.why h2{color:#344b62;margin-top:0;font-size:28px}
+.why p{font-size:16px;line-height:1.8;color:#52677b}
+.why strong{color:#176fae}
+footer{
+ text-align:center;padding:35px;background:linear-gradient(#cbd7e1,#aebdca);
+ border-top:1px solid #899aa9;color:#52677b;font-size:13px;
+}
+.reveal{opacity:0;transform:translateY(20px);transition:.65s}
+.reveal.show{opacity:1;transform:none}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);
+ opacity:0;transition:.25s;z-index:30;background:linear-gradient(#3f5368,#182b3f);
+ color:white;padding:13px 20px;border-radius:7px;box-shadow:0 3px 12px #0005;font-size:13px;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:750px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:48px}
+ .desc{margin:auto}.actions{justify-content:center}
+ .cards{grid-template-columns:1fr}.apps{grid-template-columns:repeat(3,1fr)}
+ .menu{gap:10px}.menu a{display:none}.phone{width:230px;height:445px}
+}
+</style>
+</head>
+<body>
+
+<nav class="top">
+ <div class="brand">i6<span>simu</span></div>
+ <div class="menu">
+  <a href="#features">ВОЗМОЖНОСТИ</a>
+  <a href="#apps">ПРИЛОЖЕНИЯ</a>
+  <a href="#why">ПОЧЕМУ МЫ</a>
+  <a href="#faq">FAQ</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <div>
+  <span class="tag">CLASSIC iOS EXPERIENCE · ANDROID</span>
+  <h1>Назад в <span>2012.</span></h1>
+  <p class="desc">Помнишь старый iPhone? Глянцевые иконки, текстуры, объёмные кнопки и легендарный интерфейс iOS 6. Теперь это можно испытать на Android с I6simu.</p>
+  <div class="actions">
+   <a class="button" href="#download">SWIPE TO DOWNLOAD APK ↓</a>
+   <a class="button gray" href="https://github.com/fima58077-sudo/i6simu" target="_blank">GITHUB ↗</a>
+  </div>
+ </div>
+
+ <div class="phone-area">
+  <div class="phone" id="phone">
+   <div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▰</span></div>
+    <div class="lock">
+     <div class="time" id="clock">9:41</div>
+     <div class="date">Tuesday, June 12</div>
+     <div class="unlock" id="unlock">› &nbsp; slide to unlock</div>
+    </div>
+    <div class="home">
+     <div class="appgrid" id="phoneApps"></div>
+     <div class="dock" id="phoneDock"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="section" id="features">
+ <div class="inner">
+  <h2 class="title reveal">Возможности I6simu</h2>
+  <p class="subtitle reveal">Не просто тема оформления. Это отдельный симулятор с интерфейсом старой iOS.</p>
+  <div class="cards">
+   <div class="card reveal"><div class="cardicon">🔒</div><h3>Lock Screen</h3><p>Классические часы, дата и экран разблокировки в стиле iOS 6.</p></div>
+   <div class="card reveal"><div class="cardicon">🏠</div><h3>Home Screen</h3><p>Рабочий стол с иконками, страницами и объёмным доком.</p></div>
+   <div class="card reveal"><div class="cardicon">🧩</div><h3>App Master</h3><p>Создавай свои приложения с помощью блоков и формата .iapp.</p></div>
+   <div class="card reveal"><div class="cardicon">🌐</div><h3>Safari</h3><p>Открывай сайты и пробуй стили интернета 2012 года.</p></div>
+   <div class="card reveal"><div class="cardicon">🔔</div><h3>Notification Center</h3><p>Классический центр уведомлений с текстурой льна.</p></div>
+   <div class="card reveal"><div class="cardicon">📷</div><h3>Camera & Photos</h3><p>Используй системную камеру и сохраняй фотографии в симуляторе.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="apps">
+ <div class="inner">
+  <h2 class="title reveal">Classic Applications</h2>
+  <p class="subtitle reveal">Знакомые приложения из старой эпохи iPhone.</p>
+  <div class="apps">
+   <div class="appbox reveal"><div class="appicon">✉️</div><b>Messages</b></div>
+   <div class="appbox reveal"><div class="appicon">📅</div><b>Calendar</b></div>
+   <div class="appbox reveal"><div class="appicon">📷</div><b>Photos</b></div>
+   <div class="appbox reveal"><div class="appicon">🌤️</div><b>Weather</b></div>
+   <div class="appbox reveal"><div class="appicon">🕒</div><b>Clock</b></div>
+   <div class="appbox reveal"><div class="appicon">🗺️</div><b>Maps</b></div>
+   <div class="appbox reveal"><div class="appicon">🎬</div><b>Videos</b></div>
+   <div class="appbox reveal"><div class="appicon">📝</div><b>Notes</b></div>
+   <div class="appbox reveal"><div class="appicon">🎮</div><b>Game Center</b></div>
+   <div class="appbox reveal"><div class="appicon">⚙️</div><b>Settings</b></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="why">
+ <div class="why reveal">
+  <h2>Почему мы, а не другие?</h2>
+  <p><strong>Мы не требуем входа</strong> и используем системные службы. У нас есть полностью прозрачный код, который можно изучить самостоятельно.</p>
+  <p>I6simu создан для тех, кто хочет окунуться в атмосферу iOS 6 без лишних аккаунтов и сложных настроек.</p>
+  <a class="button gray" href="https://github.com/fima58077-sudo/i6simu" target="_blank">ПОСМОТРЕТЬ ИСХОДНЫЙ КОД ↗</a>
+ </div>
+</section>
+
+<section class="section" id="download">
+ <div class="downloadbox reveal">
+  <h2>Get I6simu</h2>
+  <p>Потяни синюю кнопку вправо, чтобы скачать последний APK из GitHub Releases.</p>
+  <div class="swipe" id="swipe">
+   <div class="fill" id="fill"></div>
+   <div class="label" id="label">SWIPE TO DOWNLOAD APK</div>
+   <div class="knob" id="knob">➜</div>
+  </div>
+  <p id="status">Проверяем последнюю версию...</p>
+  <a class="button gray" href="https://github.com/fima58077-sudo/i6simu/releases" target="_blank">ALL RELEASES ↗</a>
+ </div>
+</section>
+
+<section class="section" id="faq">
+ <div class="inner">
+  <h2 class="title reveal">Частые вопросы</h2>
+  <p class="subtitle reveal">Ответы на вопросы об I6simu.</p>
+  <div class="faq reveal">
+   <details><summary>Это лаунчер?</summary><p>Нет. I6simu — отдельное приложение-симулятор, которое работает внутри Android.</p></details>
+   <details><summary>Нужен ли аккаунт?</summary><p>Для использования симулятора вход в аккаунт не требуется.</p></details>
+   <details><summary>Работает ли без интернета?</summary><p>Основные функции работают автономно. Интернет нужен для Safari и открытия сайтов.</p></details>
+   <details><summary>Какая версия Android нужна?</summary><p>Android 8.0 или новее.</p></details>
+   <details><summary>Это настоящая iOS?</summary><p>Нет. Это самостоятельный симулятор интерфейса iOS 6 для Android.</p></details>
+   <details><summary>Можно ли создавать свои приложения?</summary><p>Да! В I6simu есть App Master с блочной системой и форматом файлов .iapp.</p></details>
+   <details><summary>Где посмотреть исходный код?</summary><p><a href="https://github.com/fima58077-sudo/i6simu" target="_blank">Открыть GitHub репозиторий ↗</a></p></details>
+   <details><summary>Откуда скачивается APK?</summary><p>С последнего доступного GitHub Release проекта. Если автоматическая проверка не сработает, можно открыть все релизы вручную.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <b>I6simu</b> — A little piece of 2012.<br>
+ Classic iOS-inspired Android simulator.
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let audio=null;
+let apkUrl="https://github.com/fima58077-sudo/i6simu/releases";
+
+function beep(freq=650,duration=.08){
+ try{
+  audio ||= new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type="sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(.05,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+  o.connect(g);g.connect(audio.destination);
+  o.start();o.stop(audio.currentTime+duration);
+ }catch(e){}
+}
+
+// Demo phone
+const apps=[
+ ["✉️","Messages"],["📅","Calendar"],["📷","Photos"],["📷","Camera"],
+ ["🌤️","Weather"],["🕒","Clock"],["🗺️","Maps"],["🎬","Videos"],
+ ["📝","Notes"],["⏰","Reminders"],["📈","Stocks"],["🎮","Game"],
+ ["📰","Newsstand"],["🛍️","Store"],["🧮","Calculator"],["🧭","Compass"]
+];
+$("phoneApps").innerHTML=apps.map(a=>`<div class="app"><div class="appicon">${a[0]}</div>${a[1]}</div>`).join("");
+$("phoneDock").innerHTML=[["📞","Phone"],["✉️","Mail"],["🌐","Safari"],["🎵","Music"]]
+.map(a=>`<div class="app"><div class="appicon">${a[0]}</div>${a[1]}</div>`).join("");
+
+$("unlock").onclick=()=>{
+ $("phone").classList.toggle("unlocked");
+ beep(760,.13);
+};
+$("phone").addEventListener("click",e=>{
+ if(e.target.closest(".app"))beep(540,.06);
+});
+function clock(){
+ const d=new Date();
+ $("clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
+}
+clock();setInterval(clock,15000);
+
+// Scroll animations
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Find latest APK
+async function getRelease(){
+ try{
+  const r=await fetch("https://api.github.com/repos/fima58077-sudo/i6simu/releases/latest");
+  if(!r.ok)throw Error("Release unavailable");
+  const data=await r.json();
+  const apk=data.assets?.find(x=>x.name.toLowerCase().endsWith(".apk"));
+  if(apk){
+   apkUrl=apk.browser_download_url;
+   $("status").textContent="Найдена версия: "+apk.name;
+  }else{
+   $("status").textContent="APK не найден в последнем релизе. Откроются все релизы.";
+  }
+ }catch(e){
+  $("status").textContent="Не удалось проверить APK. Откроется GitHub Releases.";
+ }
+}
+getRelease();
+
+// Swipe slider
+const swipe=$("swipe"),knob=$("knob"),fill=$("fill"),label=$("label");
+let dragging=false,offset=0,pos=0,done=false;
+function maxPos(){return swipe.clientWidth-knob.offsetWidth-8}
+function move(x){
+ pos=Math.max(0,Math.min(x,maxPos()));
+ knob.style.left=(4+pos)+"px";
+ fill.style.width=(pos+60)+"px";
+}
+knob.addEventListener("pointerdown",e=>{
+ if(done)return;
+ dragging=true;
+ offset=e.clientX-pos;
+ knob.setPointerCapture(e.pointerId);
+ beep(420,.04);
+});
+knob.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ move(e.clientX-offset);
+ label.textContent=pos>maxPos()*.7?"RELEASE TO DOWNLOAD":"SWIPE TO DOWNLOAD APK";
+});
+function release(){
+ if(!dragging)return;
+ dragging=false;
+ if(pos>=maxPos()*.85){
+  done=true;
+  move(maxPos());
+  label.textContent="OPENING APK...";
+  $("status").textContent="Открываем загрузку APK...";
+  beep(880,.16);
+  if(navigator.vibrate)navigator.vibrate(45);
+  setTimeout(()=>location.href=apkUrl,450);
+ }else{
+  move(0);
+  label.textContent="SWIPE TO DOWNLOAD APK";
+  beep(250,.08);
+ }
+}
+knob.addEventListener("pointerup",release);
+knob.addEventListener("pointercancel",release);
+
+// Interface sounds
+document.querySelectorAll("a,button,summary").forEach(el=>{
+ el.addEventListener("click",()=>beep(570,.045));
+});
+</script>
+</body>
+</html>
