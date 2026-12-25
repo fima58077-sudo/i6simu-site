@@ -9,6 +9,7 @@
 <style>
 *{box-sizing:border-box}
 :root{--blue:#1685d5;--text:#29465c}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:linear-gradient(135deg,#f9fdff,#dcebf5,#eef7fc);background-size:300% 300%;animation:bgMove 18s ease infinite;min-height:100vh}
 button,a{font:inherit}
 button{cursor:pointer}
@@ -19,7 +20,7 @@ button{cursor:pointer}
 nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#edf5f9ee;backdrop-filter:blur(8px);border-bottom:1px solid #aabcca;box-shadow:0 2px 5px #0001}
 nav button,.btn{border:1px solid #8ba4b8;border-radius:8px;padding:10px 15px;color:#29445a;font-weight:bold;text-shadow:0 1px white;background:linear-gradient(#fff,#e5edf4 50%,#c7d7e5);box-shadow:inset 0 1px white,0 2px 4px #45647b44;transition:transform .2s,box-shadow .2s,filter .2s}
 nav button:hover,.btn:hover{filter:brightness(1.06);transform:translateY(-3px);box-shadow:0 5px 12px #45677b44}
-nav button:active,.btn:active{transform:scale(.94);box-shadow:inset 0 2px 5px #567}
+nav button:active,.btn:active{transform:scale(.94)}
 main{max-width:950px;margin:auto;padding:16px}
 .panel{background:linear-gradient(#fff,#edf3f8);border:1px solid #b5c5d2;border-radius:13px;padding:19px;margin:16px 0;box-shadow:0 4px 12px #46677b22,inset 0 1px white;opacity:0;transform:translateY(25px);transition:opacity .65s,transform .65s,box-shadow .3s}
 .panel.visible{opacity:1;transform:translateY(0)}
@@ -45,15 +46,35 @@ p{line-height:1.55}
 .swipe-knob{position:absolute;left:3px;top:3px;width:46px;height:46px;border-radius:7px;border:1px solid #8ca6bb;background:linear-gradient(#fff,#e0eaf2 50%,#c3d4e1);box-shadow:0 2px 5px #0003,inset 0 1px white;display:grid;place-items:center;color:#276c9e;font-size:22px;z-index:2;cursor:grab}
 small{color:#607789}
 a{color:#1478ba}
-.code{background:#edf4f9;color:#245477;padding:12px;border-radius:8px;border:1px solid #c0d1de;overflow:auto;font-family:monospace;font-size:13px;white-space:pre-wrap}
+.code{background:#edf4f9;color:#245477;padding:12px;border-radius:8px;border:1px solid #c0d1de;overflow:auto;font-family:monospace;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin:9px 0}
 .faq{border:1px solid #c5d5e0;border-radius:10px;margin:10px 0;background:linear-gradient(#fff,#edf4f8);overflow:hidden;transition:.25s}
 .faq summary{position:relative;list-style:none;padding:15px 42px 15px 14px;font-weight:bold;color:#315d7e;cursor:pointer}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:after{content:"＋";position:absolute;right:15px;font-size:20px;top:11px;transition:transform .3s}
 .faq[open] summary:after{content:"−";transform:rotate(180deg)}
-.faq .answer{padding:0 14px 14px;animation:answerIn .3s ease}
+.faq .answer{padding:0 14px 14px;animation:answerIn .3s ease;line-height:1.55}
 .faq:hover{border-color:#7eafd0;box-shadow:0 3px 9px #5672}
 footer{text-align:center;color:#607b90;padding:25px}
+.screens-wrap{position:relative}
+.screens{display:flex;gap:13px;overflow-x:auto;padding:12px 3px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#8bb8d7 #e2edf5;-webkit-overflow-scrolling:touch}
+.screenshot{flex:0 0 72%;max-width:300px;scroll-snap-align:center;border:1px solid #b5c8d7;border-radius:12px;padding:5px;background:linear-gradient(#fff,#dce9f2);box-shadow:0 4px 12px #365b762b;transition:transform .25s,box-shadow .25s;cursor:zoom-in}
+.screenshot:hover{transform:translateY(-5px);box-shadow:0 9px 20px #365b7644}
+.screenshot img{display:block;width:100%;height:220px;object-fit:contain;background:#e7f0f6;border-radius:8px}
+.screenshot figcaption{text-align:center;padding:9px 3px 5px;font-size:13px;color:#46677f}
+.screen-hint{text-align:center;font-size:13px;color:#688297}
+.screen-arrow{position:absolute;top:45%;z-index:2;width:35px;height:42px;border:1px solid #9db5c8;border-radius:8px;background:#ffffffdf;color:#315d7e;box-shadow:0 2px 7px #4564;backdrop-filter:blur(5px)}
+.screen-arrow.left{left:3px}.screen-arrow.right{right:3px}
+#imageViewer{display:none;position:fixed;inset:0;z-index:100;background:#102638eF;align-items:center;justify-content:center;padding:18px}
+#imageViewer img{max-width:100%;max-height:85vh;object-fit:contain;border:2px solid #ffffff99;border-radius:10px;box-shadow:0 10px 35px #0008}
+#imageViewer button{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:50%;border:1px solid white;background:#ffffffdd;color:#234;font-size:25px}
+.ide-intro{background:linear-gradient(#f7fcff,#e6f1f8);padding:13px;border:1px solid #c6d8e5;border-radius:10px;line-height:1.6}
+.ide-group{border:1px solid #cbd9e4;border-radius:10px;margin:13px 0;padding:13px;background:#ffffffa8}
+.ide-group h3{margin-top:0}
+.ide-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.ide-table th,.ide-table td{padding:9px;text-align:left;border-bottom:1px solid #d5e1e9;vertical-align:top}
+.ide-table th{color:#315d7e;background:#e7f1f7}
+.ide-table td:first-child{font-family:monospace;color:#176ca6;font-weight:bold;white-space:nowrap}
+.ide-note{padding:12px;border-radius:8px;background:#e8f4fc;border:1px solid #c0d9eb;line-height:1.55;margin:10px 0}
 #simulator{display:none;max-width:440px;margin:20px auto;padding:10px;animation:simEnter .5s ease}
 .phone{height:680px;max-height:85vh;min-height:570px;border:9px solid #a9b5bf;border-radius:35px;overflow:hidden;position:relative;background:#a9c9df;box-shadow:0 8px 30px #304e6680,0 0 0 2px white}
 .status{height:24px;background:linear-gradient(#555,#222);color:white;text-align:center;font-size:12px;padding:4px}
@@ -92,7 +113,12 @@ footer{text-align:center;color:#607b90;padding:25px}
 @keyframes appOpen{from{opacity:0;transform:translateX(55px) scale(.94)}to{opacity:1;transform:translateX(0) scale(1)}}
 @keyframes simEnter{from{opacity:0;transform:scale(.92) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media(max-width:500px){.logo{font-size:34px}.panel{padding:14px}.phone{height:650px}.hero h1{font-size:27px}nav{gap:5px}nav button{padding:9px;font-size:13px}}
+@media(max-width:500px){
+.logo{font-size:34px}.panel{padding:14px}.phone{height:650px}.hero h1{font-size:27px}
+nav{gap:5px}nav button{padding:9px;font-size:13px}
+.screenshot{flex-basis:82%}.screenshot img{height:205px}
+.ide-table{font-size:12px}.ide-table th,.ide-table td{padding:7px}
+}
 </style>
 </head>
 <body>
@@ -105,6 +131,7 @@ footer{text-align:center;color:#607b90;padding:25px}
 <nav>
  <button onclick="go('homePage')">Главная</button>
  <button onclick="go('features')">Возможности</button>
+ <button onclick="go('screenshots')">Скриншоты</button>
  <button onclick="go('download')">Скачать</button>
  <button onclick="go('ide')">iDE</button>
  <button onclick="openSimulator()">Веб-симулятор</button>
@@ -112,47 +139,70 @@ footer{text-align:center;color:#607b90;padding:25px}
 </nav>
 
 <main id="homePage">
- <section class="panel hero">
-  <h1>Вернись в iOS 6</h1>
-  <p>Классический интерфейс, знакомые приложения и атмосфера старого iPhone.</p>
-  <button class="ios-button" onclick="openSimulator()">Запустить веб-симулятор</button>
- </section>
 
- <section class="panel" id="features">
-  <h2>Возможности I6simu</h2>
-  <div class="features">
-   <div class="feature"><span class="feature-icon">📱</span><b>Классический интерфейс</b>Рабочий стол и экран блокировки в стиле iOS 6.</div>
-   <div class="feature"><span class="feature-icon">🧩</span><b>App Master</b>Создание собственных приложений с помощью блоков.</div>
-   <div class="feature"><span class="feature-icon">🌐</span><b>Safari</b>Просмотр сайтов.</div>
-   <div class="feature"><span class="feature-icon">📷</span><b>Камера</b>Демонстрация камеры.</div>
-   <div class="feature"><span class="feature-icon">🔔</span><b>Уведомления</b>Центр уведомлений с классическим оформлением.</div>
-   <div class="feature"><span class="feature-icon">✨</span><b>Анимации</b>Плавные переходы и эффекты интерфейса.</div>
-  </div>
- </section>
+<section class="panel hero">
+ <h1>Вернись в iOS 6</h1>
+ <p>Классический интерфейс, знакомые приложения и атмосфера старого iPhone.</p>
+ <button class="ios-button" onclick="openSimulator()">Запустить веб-симулятор</button>
+</section>
 
- <section class="panel" id="download">
-  <h2>Загрузка</h2>
-  <p>Перетащи ползунок вправо, чтобы открыть страницу проекта.</p>
-  <div class="swipe-card">
-   <b>Скачать I6simu</b>
-   <div class="swipe-track" data-url="https://github.com/fima58077-sudo/i6simu/releases">
-    <div class="swipe-fill"></div><div class="swipe-label">Swipe to Download →</div><div class="swipe-knob">➜</div>
-   </div>
-   <small>Откроется GitHub Releases. Выбери APK из последнего релиза.</small>
-  </div>
-  <div class="swipe-card">
-   <b>I6simu на Trashbox</b>
-   <div class="swipe-track" data-url="https://trashbox.ru/topics/229764/i6simu">
-    <div class="swipe-fill"></div><div class="swipe-label">Swipe to open Trashbox →</div><div class="swipe-knob">➜</div>
-   </div>
-  </div>
-  <p><a href="https://github.com/fima58077-sudo/i6simu" target="_blank" rel="noopener">GitHub проекта</a></p>
- </section>
+<section class="panel" id="features">
+ <h2>Возможности I6simu</h2>
+ <div class="features">
+  <div class="feature"><span class="feature-icon">📱</span><b>Классический интерфейс</b>Рабочий стол и экран блокировки в стиле iOS 6.</div>
+  <div class="feature"><span class="feature-icon">🧩</span><b>App Master</b>Создание собственных приложений с помощью блоков.</div>
+  <div class="feature"><span class="feature-icon">🌐</span><b>Safari</b>Просмотр сайтов.</div>
+  <div class="feature"><span class="feature-icon">📷</span><b>Камера</b>Демонстрация камеры.</div>
+  <div class="feature"><span class="feature-icon">🔔</span><b>Уведомления</b>Центр уведомлений с классическим оформлением.</div>
+  <div class="feature"><span class="feature-icon">✨</span><b>Анимации</b>Плавные переходы и эффекты интерфейса.</div>
+ </div>
+</section>
 
- <section class="panel" id="ide">
-  <h2>iDE — Developer Documentation</h2>
-  <p>Создавай приложения для I6simu в формате <b>.iapp</b>.</p>
-  <h3>Структура файла</h3>
+<section class="panel" id="screenshots">
+ <h2>Скриншоты I6simu</h2>
+ <p>Посмотри, как выглядит проект. Листай галерею горизонтально!</p>
+ <div class="screens-wrap">
+  <button class="screen-arrow left" onclick="scrollScreens(-1)" aria-label="Назад">‹</button>
+  <div class="screens" id="screens">
+   <!-- Скриншоты автоматически загружаются из папки scrini -->
+   <div id="screensLoading" style="padding:20px;color:#607b90">Загрузка скриншотов...</div>
+  </div>
+  <button class="screen-arrow right" onclick="scrollScreens(1)" aria-label="Вперёд">›</button>
+ </div>
+ <div class="screen-hint">← Свайпай влево или вправо → Нажми на фото, чтобы увеличить</div>
+ <p><small>Добавляй изображения в папку <b>scrini</b> с именами 1.png, 2.png, 3.png и так далее.</small></p>
+</section>
+
+<section class="panel" id="download">
+ <h2>Загрузка</h2>
+ <p>Перетащи ползунок вправо, чтобы открыть страницу проекта.</p>
+ <div class="swipe-card">
+  <b>Скачать I6simu</b>
+  <div class="swipe-track" data-url="https://github.com/fima58077-sudo/i6simu/releases">
+   <div class="swipe-fill"></div><div class="swipe-label">Swipe to Download →</div><div class="swipe-knob">➜</div>
+  </div>
+  <small>Откроется GitHub Releases. Выбери APK из последнего релиза.</small>
+ </div>
+ <div class="swipe-card">
+  <b>I6simu на Trashbox</b>
+  <div class="swipe-track" data-url="https://trashbox.ru/topics/229764/i6simu">
+   <div class="swipe-fill"></div><div class="swipe-label">Swipe to open Trashbox →</div><div class="swipe-knob">➜</div>
+  </div>
+ </div>
+ <p><a href="https://github.com/fima58077-sudo/i6simu" target="_blank" rel="noopener">GitHub проекта</a></p>
+</section>
+
+<!-- iDE DOCUMENTATION -->
+<section class="panel" id="ide">
+ <h2>iDE — Документация для разработчиков</h2>
+ <div class="ide-intro">
+  Создавай приложения для I6simu в формате <b>.iapp</b>.
+  Здесь собраны структура файлов, блоки, переменные, ввод пользователя и примеры.
+ </div>
+
+ <div class="ide-group">
+  <h3>1. Структура файла</h3>
+  <p>Каждое приложение содержит основные параметры и список скриптов.</p>
   <div class="code">{
   "iapp": 1,
   "name": "My App",
@@ -162,74 +212,318 @@ footer{text-align:center;color:#607b90;padding:25px}
   "showVars": true,
   "scripts": []
 }</div>
-  <h3>Структура блока</h3>
+  <ul>
+   <li><b>iapp</b> — версия формата (всегда 1).</li>
+   <li><b>name</b> — название приложения.</li>
+   <li><b>emoji</b> — иконка приложения.</li>
+   <li><b>color</b> — цвет иконки (HEX).</li>
+   <li><b>bg</b> — фон сцены (HEX).</li>
+   <li><b>showVars</b> — показывать панель переменных.</li>
+   <li><b>scripts</b> — список скриптов.</li>
+  </ul>
+ </div>
+
+ <div class="ide-group">
+  <h3>2. Структура блока</h3>
   <div class="code">{
   "t": "say",
   "a": ["Привет!"],
   "c": [],
   "e": []
 }</div>
-  <p><b>t</b> — тип блока. <b>a</b> — аргументы. <b>c</b> — вложенные блоки. <b>e</b> — дополнительные элементы.</p>
-  <h3>Блоки, встреченные в JailApp.iapp</h3>
-  <div class="code">hat_flag
-hat_sprite
-hat_stage
-hat_msg
-bg
-costume
-size
-changesize
-show
-hide
-say
-sayfor
-goto
-point
-turn_r
-note
-if
-repeat
-wait
-broadcast
-setvar
-changevar</div>
-  <p>Для совместимости проверяй аргументы и выражения по существующим приложениям и реализации интерпретатора. Этот список не гарантирует поддержку всех возможных блоков.</p>
- </section>
+  <ul>
+   <li><b>t</b> — тип блока.</li>
+   <li><b>a</b> — аргументы (массив).</li>
+   <li><b>c</b> — вложенные блоки, ветка «тогда».</li>
+   <li><b>e</b> — вложенные блоки, ветка «иначе».</li>
+  </ul>
+  <div class="ide-note">Ветки c и e используются в управляющих блоках. Для обычных блоков они могут оставаться пустыми.</div>
+ </div>
 
- <section class="panel">
-  <h2>Почему мы, а не другие?</h2>
-  <p>Мы не требуем входа и используем системные службы Android там, где это возможно. I6simu — автономный симулятор, а не замена системной оболочки.</p>
- </section>
+ <div class="ide-group">
+  <h3>3. События (шляпы)</h3>
+  <table class="ide-table">
+   <tr><th>Блок</th><th>Аргументы</th><th>Описание</th></tr>
+   <tr><td>hat_flag</td><td>—</td><td>Запуск по зелёному флагу.</td></tr>
+   <tr><td>hat_sprite</td><td>—</td><td>Клик по спрайту.</td></tr>
+   <tr><td>hat_msg</td><td>["имя"]</td><td>Получение сообщения broadcast.</td></tr>
+  </table>
+ </div>
 
- <section class="panel" id="faq">
-  <h2>Частые вопросы</h2>
-  <p>Ответы на вопросы об I6simu.</p>
+ <div class="ide-group">
+  <h3>4. Движение</h3>
+  <table class="ide-table">
+   <tr><th>Блок</th><th>Аргументы</th><th>Описание</th></tr>
+   <tr><td>move</td><td>["10"]</td><td>Шаг вперёд.</td></tr>
+   <tr><td>turn_r</td><td>["15"]</td><td>Поворот вправо.</td></tr>
+   <tr><td>turn_l</td><td>["15"]</td><td>Поворот влево.</td></tr>
+   <tr><td>point</td><td>["90"]</td><td>Направить в угол.</td></tr>
+   <tr><td>goto</td><td>["0","0"]</td><td>Перейти в x, y.</td></tr>
+   <tr><td>glide</td><td>["1","100","100"]</td><td>Плавно за 1 секунду перейти в x, y.</td></tr>
+   <tr><td>setx</td><td>["0"]</td><td>Установить координату X.</td></tr>
+   <tr><td>sety</td><td>["0"]</td><td>Установить координату Y.</td></tr>
+   <tr><td>changex</td><td>["10"]</td><td>Изменить координату X.</td></tr>
+   <tr><td>changey</td><td>["10"]</td><td>Изменить координату Y.</td></tr>
+   <tr><td>bounce</td><td>—</td><td>Отскок от края.</td></tr>
+  </table>
+ </div>
 
-  <details class="faq"><summary>Что такое I6simu?</summary><div class="answer">I6simu — проект, который переносит атмосферу и оформление iOS 6 на Android.</div></details>
-  <details class="faq"><summary>Это настоящий iOS 6?</summary><div class="answer">Нет. Это симулятор интерфейса, а не операционная система Apple.</div></details>
-  <details class="faq"><summary>Нужен ли интернет?</summary><div class="answer">Для основной демонстрации интерфейса интернет не нужен. Для открытия внешних сайтов он потребуется.</div></details>
-  <details class="faq"><summary>Нужна ли регистрация?</summary><div class="answer">Для использования проекта регистрация на сайте не требуется.</div></details>
-  <details class="faq"><summary>Почему нет входа в аккаунт?</summary><div class="answer">Проект рассчитан на самостоятельное использование без обязательной учётной записи.</div></details>
-  <details class="faq"><summary>Можно ли установить I6simu на Samsung?</summary><div class="answer">Совместимость зависит от версии Android и требований конкретной сборки APK.</div></details>
-  <details class="faq"><summary>Подойдёт ли старый телефон?</summary><div class="answer">Производительность зависит от процессора, оперативной памяти и версии Android. На слабых устройствах некоторые эффекты могут работать медленнее.</div></details>
-  <details class="faq"><summary>Работает ли I6simu на iPhone?</summary><div class="answer">Этот сайт открывается в браузере iPhone. Android APK не предназначен для установки на iOS.</div></details>
-  <details class="faq"><summary>Что такое веб-симулятор?</summary><div class="answer">Это упрощённая демонстрация интерфейса, которая запускается прямо в браузере.</div></details>
-  <details class="faq"><summary>Веб-симулятор — это полная версия приложения?</summary><div class="answer">Нет. Это отдельная облегчённая демонстрация, у которой меньше возможностей, чем у Android-приложения.</div></details>
-  <details class="faq"><summary>Что такое iDE?</summary><div class="answer">iDE — раздел документации для разработчиков приложений формата .iapp.</div></details>
-  <details class="faq"><summary>Что такое .iapp?</summary><div class="answer">Это формат файлов приложений, в которых описаны параметры проекта и сценарии из блоков.</div></details>
-  <details class="faq"><summary>Можно ли написать собственное приложение?</summary><div class="answer">В проекте предусмотрена работа с пользовательскими приложениями. Для создания совместимого файла нужно соблюдать структуру .iapp.</div></details>
-  <details class="faq"><summary>Можно ли использовать свои иконки?</summary><div class="answer">Возможности оформления зависят от поддержки конкретных параметров форматом .iapp и приложением.</div></details>
-  <details class="faq"><summary>Почему некоторые блоки могут не работать?</summary><div class="answer">Не каждый блок из примера обязательно поддерживается каждой версией интерпретатора. Проверяй совместимость с текущей версией проекта.</div></details>
-  <details class="faq"><summary>Есть ли звуки?</summary><div class="answer">На этом сайте звуки создаются средствами браузера. Их можно включить или выключить кнопкой в верхнем меню.</div></details>
-  <details class="faq"><summary>Почему звук не включается сразу?</summary><div class="answer">Мобильные браузеры обычно разрешают воспроизведение звука только после первого действия пользователя.</div></details>
-  <details class="faq"><summary>Как скачать приложение?</summary><div class="answer">Перетащи ползунок Swipe to Download. Он откроет страницу релизов GitHub, где можно выбрать опубликованную сборку.</div></details>
-  <details class="faq"><summary>Почему открывается GitHub, а не скачивается APK?</summary><div class="answer">Свайп открывает список релизов, а не конкретный файл. APK нужно выбрать на странице релиза.</div></details>
-  <details class="faq"><summary>Где сообщить об ошибке?</summary><div class="answer">Можно открыть репозиторий GitHub и воспользоваться разделом Issues, если он доступен для проекта.</div></details>
-  <details class="faq"><summary>Где следить за обновлениями?</summary><div class="answer">Следи за новыми релизами и изменениями в репозитории GitHub.</div></details>
-  <details class="faq"><summary>Можно ли изменить внешний вид?</summary><div class="answer">Доступные настройки зависят от возможностей конкретной версии I6simu.</div></details>
-  <details class="faq"><summary>Почему сайт выглядит не как само приложение?</summary><div class="answer">Сайт — отдельная страница проекта. Android-приложение и веб-симулятор имеют собственные интерфейсы.</div></details>
-  <details class="faq"><summary>Проект бесплатный?</summary><div class="answer">Условия распространения и использования смотри в репозитории проекта.</div></details>
-  <details class="faq"><summary>Куда отправлять предложения?</summary><div class="answer">Предложения можно оставлять в GitHub Issues, если они включены в репозитории.</div></details>
+ <div class="ide-group">
+  <h3>5. Внешний вид</h3>
+  <table class="ide-table">
+   <tr><th>Блок</th><th>Аргументы</th><th>Описание</th></tr>
+   <tr><td>say</td><td>["текст"]</td><td>Показать облачко.</td></tr>
+   <tr><td>sayfor</td><td>["текст","2"]</td><td>Показать на N секунд.</td></tr>
+   <tr><td>show</td><td>—</td><td>Показать спрайт.</td></tr>
+   <tr><td>hide</td><td>—</td><td>Скрыть спрайт.</td></tr>
+   <tr><td>size</td><td>["100"]</td><td>Установить размер (%).</td></tr>
+   <tr><td>changesize</td><td>["10"]</td><td>Изменить размер.</td></tr>
+   <tr><td>costume</td><td>["🐱"]</td><td>Сменить костюм (emoji).</td></tr>
+   <tr><td>bg</td><td>["#1E88E5"]</td><td>Сменить фон сцены.</td></tr>
+   <tr><td>note</td><td>["60","0.3"]</td><td>Нота: частота и длительность.</td></tr>
+  </table>
+ </div>
+
+ <div class="ide-group">
+  <h3>6. Управление</h3>
+  <table class="ide-table">
+   <tr><th>Блок</th><th>Аргументы</th><th>Описание</th></tr>
+   <tr><td>wait</td><td>["1"]</td><td>Ждать N секунд.</td></tr>
+   <tr><td>repeat</td><td>["10"]</td><td>Повторить N раз (тело в c).</td></tr>
+   <tr><td>forever</td><td>—</td><td>Повторять бесконечно (тело в c).</td></tr>
+   <tr><td>if</td><td>["x > 100"]</td><td>Если условие истинно (тело в c).</td></tr>
+   <tr><td>ifelse</td><td>["x > 100"]</td><td>Если/иначе: c — тогда, e — иначе.</td></tr>
+   <tr><td>waituntil</td><td>["x > 100"]</td><td>Ждать, пока условие не станет истинным.</td></tr>
+   <tr><td>stop</td><td>—</td><td>Остановить скрипт.</td></tr>
+  </table>
+ </div>
+
+ <div class="ide-group">
+  <h3>7. Переменные и ввод</h3>
+  <table class="ide-table">
+   <tr><th>Блок</th><th>Аргументы</th><th>Описание</th></tr>
+   <tr><td>setvar</td><td>["имя","значение"]</td><td>Установить переменную.</td></tr>
+   <tr><td>changevar</td><td>["имя","1"]</td><td>Изменить переменную.</td></tr>
+   <tr><td>ask</td><td>["вопрос"]</td><td>Спросить пользователя. Ответ попадает в answer.</td></tr>
+  </table>
+ </div>
+
+ <div class="ide-group">
+  <h3>8. Сообщения</h3>
+  <div class="code">{"t":"broadcast","a":["имя"],"c":[],"e":[]}</div>
+  <p><b>broadcast</b> — отправить сообщение с указанным именем. Оно запускает соответствующий обработчик <b>hat_msg</b>.</p>
+ </div>
+
+ <div class="ide-group">
+  <h3>9. Ввод пользователя (ask)</h3>
+  <p>Блок ask показывает поле ввода и ждёт ответа пользователя. Ответ сохраняется в переменную <b>answer</b>.</p>
+  <p>Примеры сравнений:</p>
+  <div class="code">answer < secret
+answer > secret
+answer = secret</div>
+  <p><b>answer</b> — строка. При числовом сравнении интерпретатор приводит её к числу.</p>
+  <h3>Пример логики</h3>
+  <div class="code">ask ["Введи число:"]
+
+ifelse ["answer < secret"]
+  c:
+    sayfor ["Мало!","1"]
+  e:
+    ifelse ["answer > secret"]
+      c:
+        sayfor ["Много!","1"]
+      e:
+        say ["🎉 Угадал!"]
+        stop</div>
+ </div>
+
+ <div class="ide-group">
+  <h3>10. Случайные числа</h3>
+  <p><b>random(1,100)</b> — случайное целое число от 1 до 100 включительно.</p>
+  <p>Используется как значение в setvar:</p>
+  <div class="code">{
+  "t": "setvar",
+  "a": ["secret", "random(1,100)"],
+  "c": [],
+  "e": []
+}</div>
+ </div>
+
+ <div class="ide-group">
+  <h3>11. STOP — остановка скрипта</h3>
+  <p>Блок <b>stop</b> останавливает текущий скрипт.</p>
+  <div class="ide-note">Для выхода из бесконечного цикла forever помещайте stop внутрь подходящей ветки if или ifelse.</div>
+ </div>
+
+ <div class="ide-group">
+  <h3>12. SHOWVARS — панель переменных</h3>
+  <ul>
+   <li><b>true</b> — панель переменных видна (все переменные).</li>
+   <li><b>false</b> — панель переменных скрыта.</li>
+  </ul>
+  <p>Если нужно показать только часть переменных, выводите нужные значения через say.</p>
+  <div class="code">"showVars": true</div>
+  <div class="code">"showVars": false</div>
+ </div>
+
+ <div class="ide-group">
+  <h3>13. Пример полного файла — «Угадай число»</h3>
+  <p>Игра загадывает число от 1 до 100. Игрок вводит ответы, а приложение подсказывает, больше или меньше загаданное число.</p>
+  <div class="code">{
+  "iapp": 1,
+  "name": "Угадай число",
+  "emoji": "🎯",
+  "color": "#ff6b6b",
+  "bg": "#fff8e7",
+  "showVars": false,
+  "scripts": [
+    {
+      "t": "hat_flag",
+      "a": [],
+      "c": [
+        {
+          "t": "setvar",
+          "a": ["secret", "random(1,100)"],
+          "c": [],
+          "e": []
+        },
+        {
+          "t": "setvar",
+          "a": ["attempts", "0"],
+          "c": [],
+          "e": []
+        },
+        {
+          "t": "sayfor",
+          "a": ["Я загадал число от 1 до 100!", "2"],
+          "c": [],
+          "e": []
+        },
+        {
+          "t": "forever",
+          "a": [],
+          "c": [
+            {
+              "t": "ask",
+              "a": ["Введи число:"],
+              "c": [],
+              "e": []
+            },
+            {
+              "t": "changevar",
+              "a": ["attempts", "1"],
+              "c": [],
+              "e": []
+            },
+            {
+              "t": "ifelse",
+              "a": ["answer < secret"],
+              "c": [
+                {
+                  "t": "sayfor",
+                  "a": ["Мало! Попробуй больше.", "1"],
+                  "c": [],
+                  "e": []
+                }
+              ],
+              "e": [
+                {
+                  "t": "ifelse",
+                  "a": ["answer > secret"],
+                  "c": [
+                    {
+                      "t": "sayfor",
+                      "a": ["Много! Попробуй меньше.", "1"],
+                      "c": [],
+                      "e": []
+                    }
+                  ],
+                  "e": [
+                    {
+                      "t": "say",
+                      "a": ["🎉 Угадал!"],
+                      "c": [],
+                      "e": []
+                    },
+                    {
+                      "t": "say",
+                      "a": ["Попыток:"],
+                      "c": [],
+                      "e": []
+                    },
+                    {
+                      "t": "say",
+                      "a": ["attempts"],
+                      "c": [],
+                      "e": []
+                    },
+                    {
+                      "t": "stop",
+                      "a": [],
+                      "c": [],
+                      "e": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "e": []
+        }
+      ],
+      "e": []
+    }
+  ]
+}</div>
+ </div>
+
+ <div class="ide-group">
+  <h3>14. Частые вопросы разработчиков</h3>
+  <details class="faq"><summary>Почему блок не работает?</summary><div class="answer">Проверьте аргументы по таблице выше и сравните структуру с рабочими файлами .iapp.</div></details>
+  <details class="faq"><summary>Как скрыть переменную?</summary><div class="answer">showVars: false скрывает всю панель. Отдельную переменную скрыть нельзя — выводите нужные значения через say.</div></details>
+  <details class="faq"><summary>Как сделать кнопку?</summary><div class="answer">Используйте hat_sprite (клик по спрайту) или hat_msg (получение broadcast).</div></details>
+  <details class="faq"><summary>Как остановить игру?</summary><div class="answer">Используйте stop внутри if или forever.</div></details>
+ </div>
+
+ <div class="ide-note">
+  <b>Важно:</b> эта документация описывает указанный формат .iapp. Поддержка конкретных блоков и выражений зависит от реализации интерпретатора I6simu.
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Почему мы, а не другие?</h2>
+ <p>Мы не требуем входа и используем системные службы Android там, где это возможно. I6simu — автономный симулятор, а не замена системной оболочки.</p>
+</section>
+
+<section class="panel" id="faq">
+ <h2>Частые вопросы</h2>
+ <p>Ответы на вопросы об I6simu.</p>
+
+ <details class="faq"><summary>Что такое I6simu?</summary><div class="answer">I6simu — проект, который переносит атмосферу и оформление iOS 6 на Android.</div></details>
+ <details class="faq"><summary>Это настоящий iOS 6?</summary><div class="answer">Нет. Это симулятор интерфейса, а не операционная система Apple.</div></details>
+ <details class="faq"><summary>Нужен ли интернет?</summary><div class="answer">Для основной демонстрации интерфейса интернет не нужен. Для открытия внешних сайтов он потребуется.</div></details>
+ <details class="faq"><summary>Нужна ли регистрация?</summary><div class="answer">Для использования проекта регистрация на сайте не требуется.</div></details>
+ <details class="faq"><summary>Почему нет входа в аккаунт?</summary><div class="answer">Проект рассчитан на самостоятельное использование без обязательной учётной записи.</div></details>
+ <details class="faq"><summary>Можно ли установить I6simu на Samsung?</summary><div class="answer">Совместимость зависит от версии Android и требований конкретной сборки APK.</div></details>
+ <details class="faq"><summary>Подойдёт ли старый телефон?</summary><div class="answer">Производительность зависит от процессора, оперативной памяти и версии Android. На слабых устройствах некоторые эффекты могут работать медленнее.</div></details>
+ <details class="faq"><summary>Работает ли I6simu на iPhone?</summary><div class="answer">Этот сайт открывается в браузере iPhone. Android APK не предназначен для установки на iOS.</div></details>
+ <details class="faq"><summary>Что такое веб-симулятор?</summary><div class="answer">Это упрощённая демонстрация интерфейса, которая запускается прямо в браузере.</div></details>
+ <details class="faq"><summary>Веб-симулятор — это полная версия приложения?</summary><div class="answer">Нет. Это отдельная облегчённая демонстрация, у которой меньше возможностей, чем у Android-приложения.</div></details>
+ <details class="faq"><summary>Что такое iDE?</summary><div class="answer">iDE — раздел документации для разработчиков приложений формата .iapp.</div></details>
+ <details class="faq"><summary>Что такое .iapp?</summary><div class="answer">Это формат файлов приложений, в которых описаны параметры проекта и сценарии из блоков.</div></details>
+ <details class="faq"><summary>Можно ли написать собственное приложение?</summary><div class="answer">В проекте предусмотрена работа с пользовательскими приложениями. Для создания совместимого файла нужно соблюдать структуру .iapp.</div></details>
+ <details class="faq"><summary>Можно ли использовать свои иконки?</summary><div class="answer">Возможности оформления зависят от поддержки конкретных параметров форматом .iapp и приложением.</div></details>
+ <details class="faq"><summary>Почему некоторые блоки могут не работать?</summary><div class="answer">Не каждый блок из документации обязательно поддерживается каждой версией интерпретатора. Проверяй совместимость с текущей версией проекта.</div></details>
+ <details class="faq"><summary>Есть ли звуки?</summary><div class="answer">На этом сайте звуки создаются средствами браузера. Их можно включить или выключить кнопкой в верхнем меню.</div></details>
+ <details class="faq"><summary>Почему звук не включается сразу?</summary><div class="answer">Мобильные браузеры обычно разрешают воспроизведение звука только после первого действия пользователя.</div></details>
+ <details class="faq"><summary>Как скачать приложение?</summary><div class="answer">Перетащи ползунок Swipe to Download. Он откроет страницу релизов GitHub, где можно выбрать опубликованную сборку.</div></details>
+ <details class="faq"><summary>Почему открывается GitHub, а не скачивается APK?</summary><div class="answer">Свайп открывает список релизов, а не конкретный файл. APK нужно выбрать на странице релиза.</div></details>
+ <details class="faq"><summary>Где сообщить об ошибке?</summary><div class="answer">Можно открыть репозиторий GitHub и воспользоваться разделом Issues, если он доступен для проекта.</div></details>
+ <details class="faq"><summary>Где следить за обновлениями?</summary><div class="answer">Следи за новыми релизами и изменениями в репозитории GitHub.</div></details>
+ <details class="faq"><summary>Можно ли изменить внешний вид?</summary><div class="answer">Доступные настройки зависят от возможностей конкретной версии I6simu.</div></details>
+ <details class="faq"><summary>Почему сайт выглядит не как само приложение?</summary><div class="answer">Сайт — отдельная страница проекта. Android-приложение и веб-симулятор имеют собственные интерфейсы.</div></details>
+ <details class="faq"><summary>Проект бесплатный?</summary><div class="answer">Условия распространения и использования смотри в репозитории проекта.</div></details>
+ <details class="faq"><summary>Куда отправлять предложения?</summary><div class="answer">Предложения можно оставлять в GitHub Issues, если они включены в репозитории.</div></details>
  </section>
 </main>
 
@@ -274,6 +568,11 @@ changevar</div>
  <p style="text-align:center">Демонстрационная веб-версия I6simu</p>
 </section>
 
+<div id="imageViewer" onclick="closeViewer()">
+ <button aria-label="Закрыть" onclick="closeViewer()">×</button>
+ <img id="viewerImage" src="" alt="Увеличенный скриншот">
+</div>
+
 <footer>I6simu © 2026 · <a href="https://github.com/fima58077-sudo/i6simu" target="_blank" rel="noopener">GitHub</a></footer>
 
 <script>
@@ -302,17 +601,20 @@ function sound(type='tap'){
   osc.start(now);osc.stop(now+p[1]+.02);
  }catch(e){}
 }
+
 function toggleSound(){
  soundEnabled=!soundEnabled;
  document.getElementById('soundButton').textContent=soundEnabled?'🔊 Звук: Вкл.':'🔇 Звук: Выкл.';
  if(soundEnabled)sound('open');
 }
+
 function go(id){
  sound('tap');
  document.getElementById('simulator').style.display='none';
  document.getElementById('homePage').style.display='block';
  document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
+
 function openSimulator(){
  sound('open');
  document.getElementById('homePage').style.display='none';
@@ -320,18 +622,21 @@ function openSimulator(){
  window.scrollTo(0,0);
  showLock(false);
 }
+
 function closeSimulator(){
  sound('close');
  document.getElementById('simulator').style.display='none';
  document.getElementById('homePage').style.display='block';
  window.scrollTo(0,0);
 }
+
 function showLock(play=true){
  if(play)sound('close');
  document.getElementById('lockScreen').style.display='flex';
  document.getElementById('homeScreen').style.display='none';
  document.getElementById('demoApp').style.display='none';
 }
+
 function showHome(){
  sound('unlock');
  const home=document.getElementById('homeScreen');
@@ -342,6 +647,7 @@ function showHome(){
  void home.offsetWidth;
  home.style.animation='homeIn .4s ease';
 }
+
 function openApp(title,content){
  sound('open');
  document.getElementById('appTitle').textContent=title;
@@ -352,10 +658,12 @@ function openApp(title,content){
  void app.offsetWidth;
  app.style.animation='appOpen .35s ease';
 }
+
 function closeApp(){
  sound('close');
  document.getElementById('demoApp').style.display='none';
 }
+
 function updateClock(){
  const now=new Date();
  document.getElementById('clock').textContent=now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
@@ -364,6 +672,7 @@ function updateClock(){
 updateClock();
 setInterval(updateClock,10000);
 
+// Swipe to download / Trashbox
 document.querySelectorAll('.swipe-track').forEach(track=>{
  const knob=track.querySelector('.swipe-knob');
  const fill=track.querySelector('.swipe-fill');
@@ -390,6 +699,60 @@ document.querySelectorAll('.swipe-track').forEach(track=>{
   reset();
  });
  knob.addEventListener('pointercancel',()=>{dragging=false;reset()});
+});
+
+// Screenshot gallery: scrini/1.png, scrini/2.png...
+const screens=document.getElementById('screens');
+let screenshotCount=0;
+function loadScreenshots(){
+ let index=1;
+ function tryNext(){
+  const img=new Image();
+  img.onload=()=>{
+   screenshotCount++;
+   const figure=document.createElement('figure');
+   figure.className='screenshot';
+   const image=document.createElement('img');
+   image.src=img.src;
+   image.alt='Скриншот I6simu '+index;
+   image.loading='lazy';
+   const caption=document.createElement('figcaption');
+   caption.textContent='Скриншот '+index;
+   figure.appendChild(image);
+   figure.appendChild(caption);
+   figure.addEventListener('click',()=>openViewer(image.src));
+   screens.appendChild(figure);
+   index++;
+   tryNext();
+  };
+  img.onerror=()=>{
+   if(screenshotCount===0){
+    screens.innerHTML='<div style="padding:18px;color:#607b90">Пока нет скриншотов. Добавь изображения в папку scrini: 1.png, 2.png, 3.png...</div>';
+   }
+  };
+  img.src='scrini/'+index+'.png';
+ }
+ tryNext();
+}
+loadScreenshots();
+
+function scrollScreens(direction){
+ sound('tap');
+ screens.scrollBy({left:direction*260,behavior:'smooth'});
+}
+
+function openViewer(src){
+ sound('open');
+ document.getElementById('viewerImage').src=src;
+ document.getElementById('imageViewer').style.display='flex';
+}
+function closeViewer(){
+ document.getElementById('imageViewer').style.display='none';
+ document.getElementById('viewerImage').src='';
+ sound('close');
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeViewer();
 });
 
 // Анимация появления секций при прокрутке
